@@ -1,0 +1,68 @@
+:root{
+  color-scheme:light;--bg:#f7f5ec;--panel:#fffef8;--line:#dce1d2;
+  --lime:#d6e99a;--gold:#e6c879;--ink:#21382a;--muted:#627065;
+}
+body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+button,input,select{border-radius:11px}
+button:hover{transform:translateY(-2px);box-shadow:0 5px 12px #173e2d22}
+button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#719633}
+.brand,h1,h2,h3,.pixel,.kicker{font-family:inherit;text-transform:none;letter-spacing:normal}
+h1,h2,h3,.price{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.045em;line-height:1.12}
+h1{font-size:clamp(38px,4.5vw,66px)}
+h2{font-size:clamp(28px,3vw,42px)}
+h3{font-size:26px}
+.brand{display:flex;align-items:center;gap:9px;color:#173e2d;font-size:27px;font-weight:800;letter-spacing:-.075em}
+.brand svg{width:38px;height:38px;flex:none}
+.brand small{font-size:8px;color:#6d8067;letter-spacing:.25em;margin-top:3px}
+.brand>span small{display:block}
+header{background:#faf9f1;border-color:var(--line);padding:18px max(18px,4vw)}
+nav button{border:1px solid transparent;background:transparent;color:#59695c}
+nav button.active,.filters button.active{background:#e5ebd7;color:#173e2d;border-color:#d1ddbf}
+.primary,.gold{background:#173e2d;color:#fffef8;border-color:#173e2d;box-shadow:none}
+.gold{background:var(--lime);color:#102f23;border-color:var(--lime)}
+.hero,.boot-scene{image-rendering:auto;background-color:#102f23}
+.hero{
+  background-image:linear-gradient(90deg,#102f23 0%,#102f23 40%,#102f2388 58%,transparent 74%),url("__CLASSIC_FIELD__");
+  background-size:cover,auto 100%;background-position:center,right center;
+  border:0;border-radius:26px;box-shadow:0 12px 26px #193e2719;
+}
+.hero:before,.hero:after,.boot-scene:before{display:none}
+.hero-copy{max-width:65%;padding:0}
+.hero h1{color:#fffdf1;text-shadow:none;font-size:clamp(42px,4.8vw,76px);line-height:1.03}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{color:#e0e9d5}
+.hero .kicker,.boot-panel .pixel{color:#d6e99a}
+.kicker,.pixel{font-size:10px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:#567344}
+.hud,.panel,.card{border:1px solid var(--line);border-radius:19px;box-shadow:0 3px 9px #233e2008}
+.hud{border-radius:17px}
+.art{background:#e7edda;background-image:none;height:clamp(145px,15vw,230px);overflow:hidden}
+.art img{width:100%;height:100%;object-fit:cover;image-rendering:auto;filter:none}
+.card{overflow:hidden;animation:classic-panel .4s ease both}
+.card:hover .art img{transform:scale(1.035)}
+.price{font-size:27px;color:#21382a}
+.card-body{gap:7px}
+.card-body .primary{background:#e5edcf;color:#173e2d;border-color:#c2d1ad}
+.panel{border-radius:20px}
+.notice{color:#5e4b22;background:#f3e8c5;border-color:#e6d7a3;border-radius:12px}
+dialog{background:var(--panel);border:0;border-radius:22px;box-shadow:0 20px 60px #0d211b55;color:var(--ink)}
+dialog::backdrop{background:#10261bc4;backdrop-filter:blur(4px)}
+.boot-scene{
+  background-image:linear-gradient(90deg,#102f2355,#102f2322),url("__CLASSIC_FIELD__");
+  animation:classic-land 1.2s ease both;
+}
+.boot-panel{background:#fffbed;border:1px solid #e8d99d;border-radius:26px;box-shadow:0 20px 70px #102b1e66;animation:classic-panel .8s ease both}
+.boot-panel .pixel{color:#567344}
+.boot-panel h1{color:#21382a;text-shadow:none;font-size:clamp(38px,4.6vw,58px)}
+.boot-panel p{color:var(--muted)}
+.boot-panel button{animation:none}
+.detail-art{image-rendering:auto;filter:none;object-fit:cover;width:100%;height:180px;border-radius:14px;margin:12px 0}
+.row img{image-rendering:auto;object-fit:cover;border-radius:9px}
+@keyframes classic-land{from{opacity:.5;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
+@keyframes classic-panel{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:560px){
+  .brand{font-size:23px}
+  .hero{padding:150px 16px 20px;background-size:cover,auto 195px;background-position:center,right top}
+  .hero-copy{max-width:100%}
+  .hero h1{font-size:clamp(34px,8.2vw,44px)}
+  .boot-panel{border-radius:20px}
+}

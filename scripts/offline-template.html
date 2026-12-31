@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FasalFlow · Pixel Demo</title>
+<style>
+@font-face{font-family:Pixel;src:url("__FONT__") format("truetype");font-display:swap}
+:root{color-scheme:dark;--bg:#0b1711;--panel:#14271b;--line:#36543a;--lime:#c4f36b;--gold:#f4d35c;--ink:#e5f3cf;--muted:#a5b99b}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(#395a3319 1px,transparent 1px),linear-gradient(90deg,#395a3319 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:15px/1.5 system-ui,Segoe UI,sans-serif}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:3px;background:var(--panel);padding:10px 13px}
+button{cursor:pointer;font-weight:700;transition:transform .15s steps(3),box-shadow .15s,border-color .15s}
+button:hover{border-color:var(--lime);transform:translate(-2px,-2px);box-shadow:3px 3px #54752d}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.primary{background:var(--lime);color:#142012;border-color:var(--lime);box-shadow:3px 3px #54752d}
+.gold{background:var(--gold);color:#202410;border-color:var(--gold);box-shadow:3px 3px #806b27}
+header{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(18px,4vw);background:#101f16;border-bottom:2px solid var(--line)}
+.brand,h1,h2,h3,.pixel,.kicker{font-family:Pixel,monospace;text-transform:uppercase;font-weight:400}
+.brand{color:var(--lime);font-size:20px;white-space:nowrap;letter-spacing:-1px}
+.brand small{display:block;color:var(--gold);font:700 9px system-ui;letter-spacing:2px}
+nav,.actions,.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+nav button.active,.filters button.active{background:var(--lime);color:#142012}
+main{max-width:1480px;margin:auto;padding:24px max(18px,4vw) 60px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,3.6vw,56px);line-height:1.3}
+h2{font-size:clamp(20px,2.4vw,36px);line-height:1.3}
+h3{font-size:17px;line-height:1.4}
+.kicker,.pixel{font-size:11px;color:var(--lime)}
+.muted{color:var(--muted)}
+.hero,.boot-scene{position:relative;isolation:isolate;overflow:hidden;background:#10251e url("__FIELD__") right center/auto 100% no-repeat;image-rendering:pixelated}
+.hero{min-height:420px;display:flex;align-items:center;padding:clamp(20px,4vw,60px);border:2px solid #638746;box-shadow:5px 5px #263e24}
+.hero{background-image:linear-gradient(90deg,#10251e 0%,#10251ef5 25%,#10251e99 45%,transparent 68%),url("__FIELD__");background-size:cover,auto 100%;background-position:center,right center}
+.hero:before,.boot-scene:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,#07130d33 0px,#07130d33 1px,transparent 1px,transparent 4px)}
+.hero:after{content:"";position:absolute;top:0;bottom:0;width:2px;background:#c4f36b66;box-shadow:0 0 16px #c4f36b;animation:scan 6s steps(40) infinite;pointer-events:none}
+.hero-copy{max-width:68%;padding:12px}
+.hero h1{margin:14px 0;color:#edffd3;text-shadow:3px 3px #395b29}
+em{font-style:normal;color:var(--gold)}
+.hero p{color:var(--muted);margin-bottom:20px}
+.hero .actions{margin-top:16px}
+.hud,.panel,.card{border:1px solid var(--line);background:var(--panel);box-shadow:3px 3px #233c27}
+.hud{display:flex;gap:20px;flex-wrap:wrap;padding:16px;margin-top:16px}
+.section{margin-top:36px}
+.section>h2,.section>.kicker{margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.card{min-width:0;animation:tile .45s steps(5) both}
+.card:nth-child(2n){animation-delay:60ms}
+.art{height:clamp(115px,15vw,220px);display:grid;place-items:center;background-color:#1a3020;background-image:linear-gradient(#71964b16 1px,transparent 1px),linear-gradient(90deg,#71964b16 1px,transparent 1px);background-size:12px 12px}
+.art img,.detail-art{image-rendering:pixelated;filter:drop-shadow(4px 5px #08130988)}
+.art img{width:80%;height:95%;object-fit:contain;transition:transform .2s steps(4)}
+.card:hover .art img{transform:translateY(-4px) scale(1.06)}
+.card-body,.panel{padding:17px}
+.card-body{display:grid;gap:8px}
+.price{color:var(--gold);font:16px Pixel,monospace}
+.card-foot{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.filters{margin:16px 0}
+.filters button{font-size:13px}
+.page-head{margin:12px 0 20px}
+.page-head p{margin-top:8px}
+.search{width:min(540px,100%)}
+.panel{margin:12px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.row img{width:58px;height:58px;image-rendering:pixelated}
+.item{display:flex;align-items:center;gap:12px}
+.field{display:grid;gap:5px;margin:12px 0}
+dialog{width:min(500px,calc(100% - 28px));max-height:90dvh;overflow:auto;border:2px solid var(--lime);background:var(--panel);color:var(--ink);padding:24px;box-shadow:6px 6px #456331}
+dialog::backdrop{background:#07120cbb}
+#boot{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:var(--bg)}
+body:has(#boot[open]){overflow:hidden}
+.boot-scene{min-height:100%;display:grid;place-items:center;background-size:cover;background-position:center;padding:20px}
+.boot-panel{width:min(580px,100%);padding:clamp(24px,5vw,52px);text-align:center;background:#112318f5;border:2px solid var(--lime);box-shadow:7px 7px #456331,0 0 35px #a5ea4d40;animation:boot .85s .15s steps(8) both}
+.boot-panel h1{color:var(--gold);margin:16px 0;text-shadow:3px 3px #47612a}
+.boot-panel p{margin:0 auto 20px;color:var(--muted)}
+.boot-panel button{animation:pulse 2s steps(3) infinite}
+.detail-art{display:block;width:130px;height:130px;object-fit:contain;margin:auto}
+.notice{padding:12px;border:1px solid #736332;color:var(--gold);background:#342e18;margin:12px 0}
+footer{padding:18px max(18px,4vw);border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@keyframes scan{0%{left:35%;opacity:0}15%,85%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes tile{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes boot{0%{opacity:0;transform:scale(.92)}45%{opacity:.55}100%{opacity:1;transform:none}}
+@keyframes pulse{50%{box-shadow:3px 3px #54752d,0 0 18px #c4f36b70}}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}header{flex-wrap:wrap}.hero-copy{max-width:80%}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}header{position:static}nav{gap:5px}nav button{padding:7px;font-size:12px}.hero{padding:150px 12px 15px;background-size:cover,auto 190px;background-position:center,right top;align-items:end}.hero-copy{max-width:100%;padding:5px;background:#10251ee8}.card-body{padding:10px}.card-foot{align-items:start;flex-direction:column}.price{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header><div class="brand">◈ FasalFlow<small>PROCUREMENT</small></div><nav id="nav" aria-label="Main navigation"></nav></header>
+<main id="main"></main>
+<footer>FasalFlow · Offline demonstration · All prices and orders are illustrative. Data stays in this browser.</footer>
+<dialog id="boot"><div class="boot-scene"><div class="boot-panel"><div class="pixel">● ● ● SYSTEM ONLINE</div><h1>Freshness takes<br>a better route.</h1><p>Direct farm-to-kitchen procurement. Built for the people who feed thousands.</p><button class="primary" id="enter">Enter FasalFlow →</button></div></div></dialog>
+<dialog id="detail"></dialog>
+<script>
+const products=__PRODUCTS__;
+const byId=id=>products.find(p=>p.id===id);
+const money=p=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(p/100);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const price=(p,q)=>p.price-(q>=100?400:q>=50?200:0);
+const categories=["All","Everyday vegetables","Root vegetables","Leafy greens","Seasonal vegetables","Fruits"];
+let state={cart:{},orders:[],stock:{}},page="Home",category="All",query="",selected=null;
+try{const saved=JSON.parse(localStorage.getItem("fasalflow-offline-v1")||"null");if(saved&&saved.cart&&Array.isArray(saved.orders)&&saved.stock)state=saved;}catch{}
+const save=()=>{try{localStorage.setItem("fasalflow-offline-v1",JSON.stringify(state));}catch{}};
+const stock=p=>state.stock[p.id]??p.stock;
+const cartEntries=()=>Object.entries(state.cart).filter(([id,q])=>byId(id)&&q>0);
+const total=()=>cartEntries().reduce((s,[id,q])=>s+price(byId(id),q)*q,0);
+const main=document.getElementById("main"),nav=document.getElementById("nav"),detail=document.getElementById("detail"),boot=document.getElementById("boot");
+function button(label,action,id="",cls=""){return '<button class="'+cls+'" data-action="'+action+'" data-id="'+id+'">'+label+'</button>';}
+function card(p){return '<article class="card"><div class="art"><img src="'+p.art+'" alt="Pixel illustration of '+esc(p.name)+'"></div><div class="card-body"><div class="kicker">'+esc(p.category)+'</div><h3>'+esc(p.name)+'</h3><span class="muted">'+stock(p)+' kg available</span><div class="card-foot"><span class="price">'+money(p.price)+'/kg</span>'+button("Select →","select",p.id,"primary")+'</div><small class="muted">Min. '+p.moq+' kg · Bulk tiers</small></div></article>';}
+function renderNav(){nav.innerHTML=["Home","Marketplace","Cart","Orders"].map(n=>button(n+(n==="Cart"?" ("+cartEntries().length+")":""),"navigate",n,n===page?"active":"")).join("");}
+function renderCards(){
+ const list=products.filter(p=>(category==="All"||p.category===category)&&[p.name,p.category,...p.aliases].join(" ").toLowerCase().includes(query.toLowerCase().trim()));
+ document.getElementById("cards").innerHTML=list.length?list.map(card).join(""):'<p class="muted">No matching produce.</p>';
+}
+function render(){
+ renderNav();
+ if(page==="Home"){
+  main.innerHTML='<section class="hero"><div class="hero-copy"><div class="kicker">FIELD STUDY / 01 · FARM-TO-INSTITUTION</div><h1>Fresh from the farm.<br>Straight to your <em>kitchen.</em></h1><p>Smarter bulk procurement for the kitchens that feed thousands.</p><div class="actions">'+button("Explore marketplace →","navigate","Marketplace","gold")+button("View orders","navigate","Orders")+'</div></div></section><div class="hud"><div><div class="kicker">INSTITUTION</div>VIT Vellore</div><div><div class="kicker">MODE</div>Offline demo</div><div><div class="kicker">CATALOGUE</div>'+products.length+' products</div></div><section class="section"><div class="kicker">THE PRODUCE MARKET</div><h2>Fresh produce picks</h2><div class="grid">'+products.slice(0,4).map(card).join("")+'</div></section>';
+ } else if(page==="Marketplace"){
+  main.innerHTML='<div class="page-head"><div class="kicker">PRODUCE CATALOGUE</div><h1>Marketplace</h1><p class="muted">Browse bulk produce for institutional orders.</p></div><input class="search" id="search" placeholder="Search produce or aliases" aria-label="Search produce" value="'+esc(query)+'"><div class="filters">'+categories.map(c=>button(esc(c),"category",c,c===category?"active":"")).join("")+'</div><div class="grid" id="cards"></div>';
+  document.getElementById("search").addEventListener("input",e=>{query=e.target.value;renderCards();});renderCards();
+ } else if(page==="Cart"){
+  main.innerHTML='<div class="page-head"><div class="kicker">PROCUREMENT</div><h1>Your cart</h1></div>'+(!cartEntries().length?'<div class="panel">Your cart is empty. '+button("Browse produce","navigate","Marketplace","primary")+'</div>':
+   '<div class="panel">'+cartEntries().map(([id,q])=>{const p=byId(id);return '<div class="row"><div class="item"><img src="'+p.art+'" alt=""><div><b>'+esc(p.name)+'</b><div class="muted">'+q+' kg × '+money(price(p,q))+'</div></div></div><b>'+money(price(p,q)*q)+'</b>'+button("Remove","remove",id)+'</div>';}).join("")+'<div class="row"><h3>Total</h3><span class="price">'+money(total())+'</span></div>'+button("Demo checkout →","checkout","","primary")+'</div>');
+ } else if(page==="Checkout"){
+  main.innerHTML='<div class="page-head"><div class="kicker">OFFLINE DEMO</div><h1>Checkout</h1></div><div class="panel"><p class="notice">Use fictional details. No payment is collected and no order is sent.</p><form id="checkout"><label class="field">Institution name<input name="institution" required maxlength="80" value="Demo institution"></label><label class="field">Delivery date<input name="date" type="date" required></label><label class="field">Payment method<select><option>Cash on delivery · simulated</option></select></label><div class="row"><b>Demo total</b><span class="price">'+money(total())+'</span></div><button class="primary">Place demo order</button></form></div>';
+  const form=document.getElementById("checkout"),date=form.elements.date;const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);date.value=tomorrow.toISOString().slice(0,10);date.min=date.value;
+  form.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(form),items=cartEntries().map(([id,q])=>({name:byId(id).name,q,price:price(byId(id),q)}));if(!items.length){go("Cart");return;}
+   state.orders.unshift({id:"FF-OFF-"+Date.now().toString().slice(-7),institution:String(f.get("institution")),date:String(f.get("date")),items,total:total(),stage:0});
+   for(const [id,q] of cartEntries())state.stock[id]=stock(byId(id))-q;state.cart={};save();go("Orders");});
+ } else if(page==="Orders"){
+  const stages=["Order placed","Confirmed","Preparing","Quality checked","Dispatched","Delivered"];
+  main.innerHTML='<div class="page-head"><div class="kicker">LOCAL ORDER HISTORY</div><h1>Orders</h1></div>'+(state.orders.length?state.orders.map((o,i)=>'<div class="panel"><div class="row"><h3>'+esc(o.id)+'</h3><span class="kicker">'+stages[o.stage]+'</span></div><p>'+esc(o.institution)+' · '+esc(o.date)+'</p><p class="muted">'+o.items.map(x=>esc(x.name)+' '+x.q+' kg').join(" · ")+'</p><div class="row"><span class="price">'+money(o.total)+'</span>'+(o.stage<5?button("Advance demo tracking","advance",String(i)):"")+'</div></div>').join(""):'<div class="panel">No demo orders yet. '+button("Browse marketplace","navigate","Marketplace","primary")+'</div>');
+ }
+}
+function go(p){page=p;render();window.scrollTo(0,0);}
+function openProduct(id){
+ const p=byId(id);if(!p)return;selected=p;
+ detail.innerHTML='<div class="kicker">'+esc(p.category)+'</div><h2>'+esc(p.name)+'</h2><img class="detail-art" src="'+p.art+'" alt=""><p class="muted">'+stock(p)+' kg available · Minimum '+p.moq+' kg</p><label class="field">Quantity (kg)<input id="qty" type="number" min="'+p.moq+'" max="'+stock(p)+'" step="1" value="'+p.moq+'"></label><p id="quote" class="price"></p><p class="muted">50 kg saves ₹2/kg · 100 kg saves ₹4/kg</p><div class="actions"><button class="primary" id="add">Add to cart</button><button id="close">Close</button></div>';
+ const qty=document.getElementById("qty"),add=document.getElementById("add");
+ const update=()=>{const q=Number(qty.value),combined=(state.cart[id]||0)+q;const valid=Number.isSafeInteger(q)&&q>=p.moq&&combined<=stock(p);add.disabled=!valid;document.getElementById("quote").textContent=valid?money(price(p,combined))+"/kg · Cart line "+money(price(p,combined)*combined):"Enter a valid available quantity.";};
+ qty.oninput=update;update();
+ add.onclick=()=>{const q=Number(qty.value);state.cart[id]=(state.cart[id]||0)+q;save();detail.close();render();};
+ document.getElementById("close").onclick=()=>detail.close();detail.showModal();
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-action]");if(!b)return;const a=b.dataset.action,id=b.dataset.id;
+ if(a==="navigate"){category="All";query="";go(id);}
+ if(a==="category"){category=id;render();}
+ if(a==="select")openProduct(id);
+ if(a==="remove"){delete state.cart[id];save();render();}
+ if(a==="checkout")go("Checkout");
+ if(a==="advance"&&state.orders[Number(id)]){state.orders[Number(id)].stage=Math.min(5,state.orders[Number(id)].stage+1);save();render();}
+});
+document.getElementById("enter").onclick=()=>boot.close();
+boot.addEventListener("cancel",e=>e.preventDefault());
+render();boot.showModal();
+</script>
+</body>
+</html>

@@ -1,13 +1,18 @@
-# OS
-.DS_Store
-Thumbs.db
-
-# Editors
-.vscode/
-.idea/
-
-# Dependencies and builds (not used now, kept for future)
 node_modules/
-dist/
-.env
-.vercel
+.next/
+.next-verify/
+.next-local/
+.next-professional/
+.next-pro-build/
+.next-release/
+.share-tools/
+.data/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+.vercel/
+FasalFlow-Classic-Demo.html
+FasalFlow-Offline-Demo.html
+FasalFlow-Offline-Demo.zip

@@ -81,6 +81,7 @@ export function FasalApp() {
     default:content=<Empty title="Page not found"><Link className="btn btn-dark" href="/">Go home</Link></Empty>;
   }
   return <Context.Provider value={{data,act,busy,toast,replay:()=>setIntro(true),theme,setTheme}}>
+    <a className="skip-link" href="#main-content">Skip to main content</a>
     <header className="site-header">
       <div className="header-inner"><Brand/>
         <nav className={"main-nav "+(menu?"menu-open":"")} aria-label="Main navigation">
@@ -95,7 +96,7 @@ export function FasalApp() {
         </div>
       </div>
     </header>
-    <main className="main-container" key={pathname+"-"+(data.workspaceId??"")}>{content}</main>
+    <main id="main-content" tabIndex={-1} className="main-container" key={pathname+"-"+(data.workspaceId??"")}>{content}</main>
     <footer className="site-footer"><div className="footer-inner"><div><Brand/><p>Fresh from the farm. Straight to your kitchen.</p><span className="demo-tag">Demo workspace</span></div>
       <div className="footer-links"><Link href="/about">About</Link><Link href="/help">Help & support</Link><Link href="/policies/privacy">Privacy</Link><Link href="/policies/terms">Terms</Link><Link href="/policies/refunds">Refunds</Link><Link href="/policies/delivery">Delivery & quality</Link><Link href="/admin">Operations</Link></div></div></footer>
     {intro&&<Intro onClose={closeIntro}/>}

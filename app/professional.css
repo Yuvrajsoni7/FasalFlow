@@ -13,6 +13,13 @@ html[data-theme="dark"]{
   --gold:#e1c67d;--scene-bg:#263d2c;--scene-edge:#547656;
 }
 body{background:var(--cream);color:var(--ink);transition:background .3s,color .3s}
+.skip-link {
+  position:fixed;top:12px;left:12px;z-index:100;
+  padding:10px 16px;border-radius:10px;
+  background:var(--forest);color:var(--paper);font-weight:700;
+  transform:translateY(calc(-100% - 20px));
+}
+.skip-link:focus {transform:translateY(0)}
 .site-header{background:var(--paper);border-color:var(--line);box-shadow:0 2px 16px #183b2410;position:relative}
 .brand{color:var(--forest)}.brand-flow{color:var(--leaf)}.brand small{color:var(--muted)}
 .main-nav>a{color:var(--muted)}
